@@ -12,7 +12,7 @@ import java.util.List;
 public class Main {
 
     public static void main(String[] args) {
-        String apiKey = "2512f0dbca65a98f70c89ef00775682c";
+        String apiKey = "api_Key";
         String apiUrl = "https://api.aviationstack.com/v1/flights?access_key=" + apiKey;
 
         HttpClient client = HttpClient.newHttpClient();
