@@ -33,7 +33,7 @@ public class Main {
                 List<Flight> flights = apiResponse.getData();
 
                 if (flights != null && !flights.isEmpty()) {
-                    Flight firstFlight = flights.get(0);
+                    Flight firstFlight = flights.get(100);
 
                     System.out.println("API call was successful!");
                     System.out.println("Flight Number: " + firstFlight.getFlight().getNumber());
