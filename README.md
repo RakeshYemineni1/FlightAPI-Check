@@ -50,7 +50,9 @@ When searching for a specific flight number, the application will:
 
 ## API Integration
 
-The application uses the AviationStack API for real-time flight data. The API key is pre-configured in the application.
+The application uses the AviationStack API for real-time flight data. You need to:
+1. Sign up at [AviationStack](https://aviationstack.com/) to get a free API key
+2. Enter your API key in the application's input field
 
 ## Project Structure
 

@@ -24,7 +24,9 @@ public class FlightUI extends Application {
         primaryStage.setTitle("Flight Information");
 
         // Create UI components
-        statusLabel = new Label("Ready to load flights");
+        statusLabel = new Label("Enter API key to load flights");
+        apiKeyField = new TextField();
+        apiKeyField.setPromptText("Enter your AviationStack API key");
         
         // Search controls
         TextField airlineField = new TextField();
@@ -55,7 +57,7 @@ public class FlightUI extends Application {
         
         VBox root = new VBox(10);
         root.setPadding(new Insets(10));
-        root.getChildren().addAll(statusLabel, searchBox1, searchBox2, buttonBox, table);
+        root.getChildren().addAll(statusLabel, apiKeyField, searchBox1, searchBox2, buttonBox, table);
 
         Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
@@ -131,7 +133,11 @@ public class FlightUI extends Application {
     }
 
     private void loadRealData() {
-        String apiKey = "d974a5ec314aca4f1085b945022a734e";
+        String apiKey = apiKeyField.getText().trim();
+        if (apiKey.isEmpty()) {
+            statusLabel.setText("Please enter API key");
+            return;
+        }
         
         if (apiClient == null) {
             apiClient = new FlightApiClient(apiKey);
@@ -170,8 +176,14 @@ public class FlightUI extends Application {
             return;
         }
         
+        String apiKey = apiKeyField.getText().trim();
+        if (apiKey.isEmpty()) {
+            statusLabel.setText("Please enter API key");
+            return;
+        }
+        
         if (apiClient == null) {
-            apiClient = new FlightApiClient("d974a5ec314aca4f1085b945022a734e");
+            apiClient = new FlightApiClient(apiKey);
         }
         
         statusLabel.setText("Searching flights for " + airline + "...");
@@ -189,8 +201,14 @@ public class FlightUI extends Application {
             return;
         }
         
+        String apiKey = apiKeyField.getText().trim();
+        if (apiKey.isEmpty()) {
+            statusLabel.setText("Please enter API key");
+            return;
+        }
+        
         if (apiClient == null) {
-            apiClient = new FlightApiClient("d974a5ec314aca4f1085b945022a734e");
+            apiClient = new FlightApiClient(apiKey);
         }
         
         statusLabel.setText("Searching for flight " + flightNumber + "...");
@@ -209,8 +227,14 @@ public class FlightUI extends Application {
             return;
         }
         
+        String apiKey = apiKeyField.getText().trim();
+        if (apiKey.isEmpty()) {
+            statusLabel.setText("Please enter API key");
+            return;
+        }
+        
         if (apiClient == null) {
-            apiClient = new FlightApiClient("d974a5ec314aca4f1085b945022a734e");
+            apiClient = new FlightApiClient(apiKey);
         }
         
         statusLabel.setText("Searching flights from " + departure + " to " + arrival + "...");
